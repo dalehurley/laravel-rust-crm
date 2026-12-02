@@ -64,6 +64,9 @@ export default function Contacts({
 }) {
     return (
         <CrmScreen title="Contacts">
+            <a className="w-fit underline" href="/crm/contacts.json">
+                Contact feed (JSON)
+            </a>
             {can_edit && <ContactForm companies={companies} />}
             {contacts.length === 0 && <p>No contacts yet.</p>}
             {contacts.map((contact) => (
