@@ -19,3 +19,22 @@ cargo run --locked
 Open http://localhost:8000. Use the key command once per new local environment. Keep your existing key when reusing a database or session. Rust tests initialise a separate in-memory SQLite database. Run them with `cargo test --locked`.
 
 Browse the tags named `chapter-01`, `chapter-02`, and onwards. Start with the previous chapter, make your changes on your own branch, and use the next tag to compare your solution. Use a fresh clone and SQLite database when going back to an earlier checkpoint.
+
+## Use the CRM
+
+Starting at chapter 07, run `cargo run --locked -- db:seed` and visit `/login`. The local fixture accounts are `editor@example.test` and `viewer@example.test`. Both use `harbour-local-demo`.
+
+Starting at chapter 13, queue a contact export from the Contacts page. On the same SQLite database, run `cargo run --locked -- queue:work --stop-when-empty`. Refresh Contacts and download the snapshot. The course uses one local worker and a limit of 500 contacts per export.
+
+## Rehearse a cutover
+
+Chapter 14 includes two synthetic fixtures and a Python 3 comparator. The fixture uses normalised email as its identity key and compares names. A real cutover needs a domain-specific comparison of stable IDs, associations and write ownership.
+
+```sh
+python3 exercises/cutover/reconcile.py exercises/cutover/php-contacts.csv exercises/cutover/rust-contacts.json
+cargo build --release --locked
+./target/release/laravel-rust-crm migrate
+./target/release/laravel-rust-crm
+```
+
+This is a teaching application. Run these steps with local fixture data. The release binary still needs the built UI assets, templates and runtime configuration available in the project directory.
