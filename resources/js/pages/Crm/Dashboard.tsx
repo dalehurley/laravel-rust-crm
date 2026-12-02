@@ -1,0 +1,16 @@
+import { Form, Head } from '@inertiajs/react';
+
+export default function Dashboard({ workspace, can_edit }: { workspace: string; can_edit: boolean }) {
+    return (
+        <main className="mx-auto grid max-w-4xl gap-6 p-6 text-slate-900">
+            <Head title="Workspace | Harbour CRM" />
+            <div className="flex flex-wrap justify-between gap-3">
+                <h1 className="text-3xl font-bold">{workspace}</h1>
+                <Form action="/logout" method="post">
+                    <button className="underline">Sign out</button>
+                </Form>
+            </div>
+            <p>{can_edit ? 'Editor' : 'Viewer'}</p>
+        </main>
+    );
+}
