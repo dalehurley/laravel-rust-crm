@@ -20,3 +20,22 @@ impl Contact {
             .await
     }
 }
+
+#[derive(Clone, Debug, serde::Deserialize, serde::Serialize)]
+pub struct ContactSummary {
+    pub id: i64,
+    pub name: String,
+    pub email: String,
+    pub company_id: Option<i64>,
+}
+
+impl From<Contact> for ContactSummary {
+    fn from(contact: Contact) -> Self {
+        Self {
+            id: contact.id,
+            name: contact.name,
+            email: contact.email,
+            company_id: contact.company_id,
+        }
+    }
+}
