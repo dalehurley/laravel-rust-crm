@@ -1,4 +1,4 @@
-import { Form, Head } from '@inertiajs/react';
+import { Form, Head, Link } from '@inertiajs/react';
 
 export default function Dashboard({ workspace, can_edit }: { workspace: string; can_edit: boolean }) {
     return (
@@ -11,6 +11,9 @@ export default function Dashboard({ workspace, can_edit }: { workspace: string; 
                 </Form>
             </div>
             <p>{can_edit ? 'Editor' : 'Viewer'}</p>
+            <Link className="underline" href="/crm/contacts">
+                Contacts
+            </Link>
         </main>
     );
 }
