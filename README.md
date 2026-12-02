@@ -1,34 +1,21 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Harbour CRM
 
-## About Laravel
+Follow **Laravel Rust for PHP Developers** and build Harbour CRM one chapter at a time. The example uses the MIT-licensed Laravel Rust application skeleton v0.1.2 and pins the framework crate to v0.1.3.
 
-Laravel for Rust is a full-stack web framework built for ambitious applications. We believe building software should be a productive, rewarding experience from day one. Laravel gives you everything you need out of the box by handling the foundational pieces of modern web development, such as:
+## Run locally
 
-- [Simple, fast routing engine](https://laravel.com/rust/docs/routing).
-- Modern frontends in React or Vue with [Inertia](https://laravel.com/rust/docs/inertia).
-- Expressive [request validation](https://laravel.com/rust/docs/validation).
-- Multiple back-ends for [session](https://laravel.com/rust/docs/session) and [cache](https://laravel.com/rust/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/rust/docs/models).
-- Database agnostic [schema migrations](https://laravel.com/rust/docs/migrations).
-- [Robust background job processing](https://laravel.com/rust/docs/queues).
-- [Concurrent task management](https://laravel.com/rust/docs/tasks).
-- [Durable, fault-tolerant workflows](https://laravel.com/rust/docs/workflows).
-- [Real-time event broadcasting](https://laravel.com/rust/docs/broadcasting).
+Install Rust via rustup, Git, and Node 24.11 or later in the Node 24 line. Run these commands from the repository root in a POSIX shell.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+```sh
+cp -n .env.example .env
+mkdir -p storage/app
+npm ci
+npm run build
+cargo run --locked -- key:generate
+cargo run --locked -- migrate
+cargo run --locked
+```
 
-## Learning Laravel
+Open http://localhost:8000. Use the key command once per new local environment. Keep your existing key when reusing a database or session. Rust tests initialise a separate in-memory SQLite database. Run them with `cargo test --locked`.
 
-Laravel for Rust has extensive and thorough [documentation](https://laravel.com/rust/docs), making it a breeze to get started with the framework. If you're new to Laravel for Rust, start with the [installation guide](https://laravel.com/rust/docs/installation).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-Laravel for Rust is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Browse the tags named `chapter-01`, `chapter-02`, and onwards. Start with the previous chapter, make your changes on your own branch, and use the next tag to compare your solution. Use a fresh clone and SQLite database when going back to an earlier checkpoint.
