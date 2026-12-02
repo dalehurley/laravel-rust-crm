@@ -9,6 +9,9 @@ pub struct User {
     pub id: i64,
     pub name: String,
     pub email: String,
+    pub workspace_id: Option<i64>,
+    #[default]
+    pub can_edit: bool,
     pub email_verified_at: Option<Timestamp>,
     #[serde(skip)]
     pub password: PasswordHash,
