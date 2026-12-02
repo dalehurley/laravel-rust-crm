@@ -38,3 +38,17 @@ impl UserFactory {
         self.state(|user, _| user.email_verified_at(None::<Timestamp>))
     }
 }
+
+impl User {
+    pub fn require_workspace(&self) -> laravel::Result<i64> {
+        self.workspace_id.ok_or_else(|| laravel::abort(403))
+    }
+
+    pub fn editor_workspace(&self) -> laravel::Result<i64> {
+        if !self.can_edit {
+            return Err(laravel::abort(403));
+        }
+
+        self.require_workspace()
+    }
+}
