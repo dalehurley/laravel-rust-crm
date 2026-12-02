@@ -4,7 +4,7 @@ use laravel::model::{create, update};
 use laravel::prelude::*;
 
 use crate::crm::ContactName;
-use crate::models::{Company, Contact, User};
+use crate::models::{Company, Contact, ContactExport, User};
 
 #[laravel::input]
 #[validate(authenticated)]
@@ -20,6 +20,11 @@ pub struct ContactInput {
 
 pub async fn index(Authenticated(user): Authenticated<User>) -> laravel::Result<Page> {
     let workspace = user.require_workspace()?;
+    let export_generated_at = ContactExport::query()
+        .filter(ContactExport::workspace_id.eq(workspace))
+        .first()
+        .await?
+        .map(|export| export.generated_at);
     let companies = Company::list(workspace).await?;
     let contacts = Contact::query()
         .filter(Contact::workspace_id.eq(workspace))
@@ -30,7 +35,7 @@ pub async fn index(Authenticated(user): Authenticated<User>) -> laravel::Result<
 
     Ok(inertia::render(
         "Crm/Contacts",
-        props! { contacts, companies, can_edit => user.can_edit },
+        props! { contacts, companies, export_generated_at, can_edit => user.can_edit },
     ))
 }
 

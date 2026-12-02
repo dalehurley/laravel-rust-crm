@@ -16,3 +16,6 @@ pub use deal::Deal;
 
 mod task;
 pub use task::Task;
+
+mod contact_export;
+pub use contact_export::ContactExport;

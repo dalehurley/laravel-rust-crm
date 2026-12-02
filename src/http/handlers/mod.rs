@@ -1,5 +1,6 @@
 pub mod auth;
 pub mod companies;
+pub mod contact_exports;
 pub mod contact_feed;
 pub mod contacts;
 pub mod dashboard;

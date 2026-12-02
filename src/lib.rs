@@ -13,3 +13,4 @@ pub mod testing;
 pub use app::{configure, create};
 
 pub mod crm;
+pub mod jobs;
