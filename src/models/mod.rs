@@ -7,3 +7,6 @@ pub use workspace::Workspace;
 
 mod contact;
 pub use contact::Contact;
+
+mod company;
+pub use company::Company;

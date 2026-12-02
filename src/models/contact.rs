@@ -5,6 +5,7 @@ use laravel::time::Timestamp;
 pub struct Contact {
     pub id: i64,
     pub workspace_id: i64,
+    pub company_id: Option<i64>,
     pub name: String,
     pub email: String,
     pub created_at: Timestamp,

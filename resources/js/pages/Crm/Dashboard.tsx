@@ -11,6 +11,9 @@ export default function Dashboard({ workspace, can_edit }: { workspace: string; 
                 </Form>
             </div>
             <p>{can_edit ? 'Editor' : 'Viewer'}</p>
+            <Link className="underline" href="/crm/companies">
+                Companies
+            </Link>
             <Link className="underline" href="/crm/contacts">
                 Contacts
             </Link>

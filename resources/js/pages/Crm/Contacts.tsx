@@ -5,13 +5,20 @@ interface Contact {
     id: number;
     name: string;
     email: string;
+    company_id: number | null;
 }
 
-function ContactForm({ contact }: { contact?: Contact }) {
+interface Company {
+    id: number;
+    name: string;
+}
+
+function ContactForm({ contact, companies }: { contact?: Contact; companies: Company[] }) {
     return (
         <Form
             action={contact ? '/crm/contacts/' + contact.id : '/crm/contacts'}
             method={contact ? 'patch' : 'post'}
+            transform={(data) => ({ ...data, company_id: data.company_id ? Number(data.company_id) : null })}
             resetOnSuccess={contact ? false : true}
             className="grid gap-3"
         >
@@ -25,6 +32,17 @@ function ContactForm({ contact }: { contact?: Contact }) {
                         Email
                         <input className={field} name="email" type="email" defaultValue={contact?.email} required />
                     </label>
+                    <label className="grid gap-1">
+                        Company
+                        <select className={field} name="company_id" defaultValue={contact?.company_id ?? ''}>
+                            <option value="">No company</option>
+                            {companies.map((company) => (
+                                <option key={company.id} value={company.id}>
+                                    {company.name}
+                                </option>
+                            ))}
+                        </select>
+                    </label>
                     <FormErrors errors={errors} />
                     <button className={button} disabled={processing}>
                         {contact ? 'Save changes' : 'Add contact'}
@@ -35,18 +53,27 @@ function ContactForm({ contact }: { contact?: Contact }) {
     );
 }
 
-export default function Contacts({ contacts, can_edit }: { contacts: Contact[]; can_edit: boolean }) {
+export default function Contacts({
+    contacts,
+    companies,
+    can_edit,
+}: {
+    contacts: Contact[];
+    companies: Company[];
+    can_edit: boolean;
+}) {
     return (
         <CrmScreen title="Contacts">
-            {can_edit && <ContactForm />}
+            {can_edit && <ContactForm companies={companies} />}
             {contacts.length === 0 && <p>No contacts yet.</p>}
             {contacts.map((contact) => (
                 <article key={contact.id} className="grid gap-3 rounded border p-4">
                     <h2 className="font-semibold">{contact.name}</h2>
                     <p>{contact.email}</p>
+                    <p>{companies.find((company) => company.id === contact.company_id)?.name ?? 'No company'}</p>
                     {can_edit && (
                         <>
-                            <ContactForm contact={contact} />
+                            <ContactForm contact={contact} companies={companies} />
                             <Form action={'/crm/contacts/' + contact.id} method="delete">
                                 <button className="text-red-700 underline">Delete {contact.name}</button>
                             </Form>

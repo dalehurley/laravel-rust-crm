@@ -4,7 +4,7 @@ use laravel::model::{create, update};
 use laravel::prelude::*;
 
 use crate::crm::ContactName;
-use crate::models::{Contact, User};
+use crate::models::{Company, Contact, User};
 
 #[laravel::input]
 #[validate(authenticated)]
@@ -14,11 +14,15 @@ pub struct ContactInput {
     #[transform(lowercase)]
     #[validate(required, email, max_length(254))]
     email: String,
+    #[serde(default)]
+    company_id: Option<i64>,
 }
 
 pub async fn index(Authenticated(user): Authenticated<User>) -> laravel::Result<Page> {
+    let workspace = user.require_workspace()?;
+    let companies = Company::list(workspace).await?;
     let contacts = Contact::query()
-        .filter(Contact::workspace_id.eq(user.require_workspace()?))
+        .filter(Contact::workspace_id.eq(workspace))
         .order_by(Contact::name.asc())
         .order_by(Contact::id.asc())
         .get()
@@ -26,7 +30,7 @@ pub async fn index(Authenticated(user): Authenticated<User>) -> laravel::Result<
 
     Ok(inertia::render(
         "Crm/Contacts",
-        props! { contacts, can_edit => user.can_edit },
+        props! { contacts, companies, can_edit => user.can_edit },
     ))
 }
 
@@ -35,11 +39,13 @@ pub async fn store(
     Valid(input): Valid<ContactInput>,
 ) -> laravel::Result<Redirect> {
     let workspace_id = user.editor_workspace()?;
+    validate_company(input.company_id, workspace_id).await?;
     let mut name = ContactName::new(input.name);
     name.trim_in_place();
 
     create!(Contact {
         workspace_id,
+        company_id: input.company_id,
         name: name.into_string(),
         email: input.email,
     })
@@ -53,10 +59,13 @@ pub async fn update(
     Params(id): Params<i64>,
     Valid(input): Valid<ContactInput>,
 ) -> laravel::Result<Redirect> {
-    let mut contact = Contact::in_workspace(id, user.editor_workspace()?).await?;
+    let workspace = user.editor_workspace()?;
+    let mut contact = Contact::in_workspace(id, workspace).await?;
+    validate_company(input.company_id, workspace).await?;
     update!(contact {
         name: input.name.trim(),
-        email: input.email
+        email: input.email,
+        company_id: input.company_id,
     })
     .await?;
     Ok(Redirect::to("/crm/contacts"))
@@ -68,4 +77,12 @@ pub async fn destroy(Authenticated(user): Authenticated<User>, Params(id): Param
         .delete()
         .await?;
     Ok(Redirect::to("/crm/contacts"))
+}
+
+async fn validate_company(id: Option<i64>, workspace: i64) -> laravel::Result<()> {
+    if let Some(id) = id {
+        Company::in_workspace(id, workspace).await?;
+    }
+
+    Ok(())
 }
