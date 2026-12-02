@@ -56,10 +56,12 @@ function ContactForm({ contact, companies }: { contact?: Contact; companies: Com
 export default function Contacts({
     contacts,
     companies,
+    export_generated_at,
     can_edit,
 }: {
     contacts: Contact[];
     companies: Company[];
+    export_generated_at: string | null;
     can_edit: boolean;
 }) {
     return (
@@ -67,6 +69,20 @@ export default function Contacts({
             <a className="w-fit underline" href="/crm/contacts.json">
                 Contact feed (JSON)
             </a>
+            <section className="grid gap-2">
+                {can_edit && (
+                    <Form action="/crm/contact-export" method="post">
+                        <button className={button}>Queue contact export</button>
+                    </Form>
+                )}
+                {export_generated_at ? (
+                    <a className="w-fit underline" href="/crm/contact-export">
+                        Download contact export ({export_generated_at})
+                    </a>
+                ) : (
+                    <p>No export generated yet. Refresh after the worker runs.</p>
+                )}
+            </section>
             {can_edit && <ContactForm companies={companies} />}
             {contacts.length === 0 && <p>No contacts yet.</p>}
             {contacts.map((contact) => (
