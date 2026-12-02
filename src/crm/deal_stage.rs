@@ -33,3 +33,37 @@ mod tests {
         assert!(DealStage::Lost.is_closed());
     }
 }
+
+#[derive(Debug, thiserror::Error)]
+#[error("unknown deal stage: {0}")]
+pub struct UnknownDealStage(String);
+
+impl std::str::FromStr for DealStage {
+    type Err = UnknownDealStage;
+
+    fn from_str(value: &str) -> Result<Self, Self::Err> {
+        match value {
+            "prospect" => Ok(Self::Prospect),
+            "qualified" => Ok(Self::Qualified),
+            "won" => Ok(Self::Won),
+            "lost" => Ok(Self::Lost),
+            value => Err(UnknownDealStage(value.to_owned())),
+        }
+    }
+}
+
+pub fn optional_stage(value: Option<&str>) -> Result<Option<DealStage>, UnknownDealStage> {
+    value.map(str::parse).transpose()
+}
+
+#[cfg(test)]
+mod parsing_tests {
+    use super::*;
+
+    #[test]
+    fn distinguishes_absence_from_invalid_input() {
+        assert_eq!(optional_stage(None).unwrap(), None);
+        assert_eq!(optional_stage(Some("won")).unwrap(), Some(DealStage::Won));
+        assert!(optional_stage(Some("ready")).is_err());
+    }
+}
