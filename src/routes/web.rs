@@ -1,7 +1,7 @@
 use laravel::auth::{Authenticate, RedirectIfAuthenticated};
 use laravel::prelude::*;
 
-use crate::http::handlers::{auth, companies, contacts, dashboard, welcome};
+use crate::http::handlers::{auth, companies, contacts, dashboard, deals, welcome};
 
 pub fn routes(route: &mut Router) {
     route.get("/", welcome::show);
@@ -19,6 +19,9 @@ pub fn routes(route: &mut Router) {
         route.post("/crm/contacts", contacts::store);
         route.patch("/crm/contacts/{id}", contacts::update);
         route.delete("/crm/contacts/{id}", contacts::destroy);
+        route.get("/crm/deals", deals::index);
+        route.post("/crm/deals", deals::store);
+        route.patch("/crm/deals/{id}", deals::update);
         route.post("/logout", auth::destroy);
     });
 
