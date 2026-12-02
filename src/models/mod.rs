@@ -13,3 +13,6 @@ pub use company::Company;
 
 mod deal;
 pub use deal::Deal;
+
+mod task;
+pub use task::Task;
