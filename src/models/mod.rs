@@ -10,3 +10,6 @@ pub use contact::Contact;
 
 mod company;
 pub use company::Company;
+
+mod deal;
+pub use deal::Deal;

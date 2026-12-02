@@ -10,6 +10,9 @@ export default function Dashboard({ workspace, can_edit }: { workspace: string; 
                     <button className="underline">Sign out</button>
                 </Form>
             </div>
+            <Link className="underline" href="/crm/deals">
+                Deals
+            </Link>
             <p>{can_edit ? 'Editor' : 'Viewer'}</p>
             <Link className="underline" href="/crm/companies">
                 Companies
