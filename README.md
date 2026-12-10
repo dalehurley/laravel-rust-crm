@@ -37,4 +37,8 @@ cargo build --release --locked
 ./target/release/laravel-rust-crm
 ```
 
+The completed rehearsal also includes `php-feed.json` and `feed.py`. Capture `/crm/contacts.json` from the signed-in release app as `exercises/cutover/rust-feed.json`, then run `python3 exercises/cutover/feed.py check`. It checks the first page’s fields, order and contents against the PHP fixture.
+
+The lab selects a saved response via `exercises/cutover/active-source`. Write `php` or `rust` into that file and run `python3 exercises/cutover/feed.py show` to print the selected response. The fixture models the current PHP read path.
+
 This is a teaching application. Run these steps with local fixture data. The release binary still needs the built UI assets, templates and runtime configuration available in the project directory.
