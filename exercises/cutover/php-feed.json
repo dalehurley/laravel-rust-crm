@@ -1,0 +1,11 @@
+{
+  "current_page": 1,
+  "per_page": 20,
+  "last_page": 1,
+  "total": 2,
+  "next_page_url": null,
+  "data": [
+    {"id": 42, "name": "Ada Nguyen", "email": "ada@example.test", "company_id": null},
+    {"id": 20, "name": "Zoe Shaw", "email": "zoe@example.test", "company_id": null}
+  ]
+}
